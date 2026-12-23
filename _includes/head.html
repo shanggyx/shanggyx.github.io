@@ -16,6 +16,6 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.name | escape }}" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ site.favicon | relative_url }}">
   <script defer src="{{ '/js/site.js' | relative_url }}"></script>
-  <script defer src="{{ '/js/reads.js' | relative_url }}" data-site="{{ site.url | escape }}"></script>
+  <script type="module" id="read-stats" src="{{ '/js/reads.js' | relative_url }}" data-site="{{ site.url | escape }}"></script>
   {% if page.layout == 'post' or page.math %}{% include mathjax_support.html %}{% endif %}
 </head>

@@ -1,0 +1,49 @@
+name: Back up article reads
+
+on:
+  schedule:
+    - cron: '17 19 * * 0' # Monday 03:17 in China
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/backup-reads.yml'
+      - '.github/scripts/backup-reads.mjs'
+      - 'js/reads-core.js'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-article-reads
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: github.repository == 'shanggyx/shanggyx.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Read previous snapshot
+        uses: actions/checkout@v6
+        with:
+          ref: codex/read-counts
+          path: backup
+      - name: Verify counting rules and back up published articles
+        run: |
+          node --test .github/scripts/reads.test.mjs
+          node .github/scripts/backup-reads.mjs backup/reads.json
+      - name: Store snapshot without changing the Pages branch
+        working-directory: backup
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- reads.json
+          git commit -m "Back up article reads for $(date -u +%F)"
+          git push origin HEAD:refs/heads/codex/read-counts
