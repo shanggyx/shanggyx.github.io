@@ -1,0 +1,94 @@
+.lab-link {
+  display:block; margin-top:28px; overflow:hidden; background:var(--tint);
+  border-radius:12px; padding:0 0 13px; text-align:center; font-size:13px; color:var(--body);
+  strong { display:block; margin:10px 0 2px; color:var(--blue); font-size:16px; }
+  canvas { width:100%; aspect-ratio:5/3; display:block; image-rendering:pixelated; }
+  &:hover { box-shadow:0 0 0 2px var(--blue); }
+}
+.lab { margin-top:42px; }
+.lab-heading, .lab-row, .board-tools, .lab-report, .lab-topic, .map-choice, .controls button {
+  display:flex; align-items:center; gap:10px;
+}
+.lab-heading, .lab-row, .board-tools { justify-content:space-between; }
+.lab-heading {
+  margin-bottom:26px;
+  h1 { font-size:clamp(28px,3vw,40px); line-height:1.35; letter-spacing:-.035em; margin:7px 0; }
+  p { color:var(--body); }
+}
+.lab-topic { color:var(--blue); font-size:14px; font-weight:600; }
+.lab-topic svg { font-size:18px; }
+.lab-topic span { color:var(--muted); }
+.map-choice {
+  position:relative; flex:none; align-self:flex-end;
+  svg { position:absolute; left:14px; color:var(--blue); pointer-events:none; }
+  select {
+    font:inherit; font-size:15px; color:var(--ink); background:var(--paper);
+    border:1px solid var(--line); border-radius:10px; cursor:pointer; padding:10px 14px 10px 40px;
+  }
+}
+.workbench { display:grid; grid-template-columns:minmax(0,1fr) 32%; gap:28px; }
+.board, .controls { border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+.board { display:flex; flex-direction:column; background:var(--tint); }
+#world { width:100%; aspect-ratio:5/3; display:block; image-rendering:pixelated; cursor:crosshair; outline-offset:-4px; }
+.board-tools { flex:1; padding:12px 18px; color:var(--body); font-size:14px; }
+.board-tools button { color:var(--blue); flex:none; font-weight:600; }
+.controls {
+  padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;
+  h2 { font-size:20px; }
+  button { font-size:14px; justify-content:center; gap:6px; font-weight:600; }
+  label { font-weight:600; font-size:15px; }
+  output { color:var(--blue); }
+  button:disabled { opacity:.5; cursor:default; }
+}
+#reset-ai { color:var(--muted); font-weight:400; }
+#reset-ai:hover, #replay:enabled:hover { color:var(--blue); }
+.metrics {
+  display:flex; justify-content:space-between; margin:6px 0 0; color:var(--muted); font-size:13px;
+  strong { display:block; font-size:24px; font-variant-numeric:tabular-nums; color:var(--ink); line-height:1.45; }
+  div:last-child strong { color:var(--blue); }
+}
+.trend { color:var(--muted); font-size:12px; margin-bottom:6px; }
+.trend svg { display:block; width:100%; height:74px; }
+#epsilon { width:100%; margin:0; accent-color:var(--blue); cursor:pointer; }
+.scale { color:var(--muted); font-size:12px; margin-top:-6px; }
+.train-buttons {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:6px 0 0;
+  button { padding:12px 4px; background:var(--tag); color:var(--blue); border-radius:10px; }
+  button:hover { filter:brightness(.93); }
+}
+#train { background:#2066df; color:white; }
+#replay { padding:4px; color:var(--body); }
+.lab-report {
+  margin-top:18px; padding:14px 18px; background:var(--tag); border-radius:12px; font-size:15px;
+  span { color:var(--blue); flex:none; font-weight:650; }
+  p { color:var(--body); }
+}
+.theory { margin-top:24px; }
+.theory p { color:var(--body); line-height:1.9; margin-top:12px; max-width:820px; }
+@media(max-width:1100px) {
+  .workbench { gap:16px; grid-template-columns:minmax(0,1fr) 292px; }
+  .controls { padding:16px; gap:6px; }
+  .trend svg { height:56px; }
+  .board { align-self:start; }
+}
+@media(max-width:900px) {
+  .lab-link { display:none; }
+  .workbench { grid-template-columns:100%; }
+  .lab { max-width:700px; margin-top:26px; }
+  .lab-heading { position:relative; display:block; margin-bottom:16px; }
+  .lab-heading h1 { margin-top:16px; }
+  .map-choice { position:absolute; top:-5px; right:0; }
+  .lab-heading p { font-size:14px; }
+  .map-choice select { font-size:14px; padding:5px 3px 5px 27px; }
+  .map-choice svg { left:7px; font-size:15px; }
+  .lab-topic { gap:6px; font-size:13px; }
+  .controls { gap:10px; }
+  .board-tools { font-size:13px; padding:10px 12px; }
+  .lab-report { align-items:flex-start; padding:12px; font-size:14px; }
+  .metrics { justify-content:space-around; text-align:center; }
+  .metrics strong { font-size:21px; }
+  .controls h2 { font-size:18px; }
+  .trend { margin-bottom:0; }
+  .trend svg { height:45px; }
+  .train-buttons { order:-1; margin:0 0 2px; }
+}

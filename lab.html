@@ -1,0 +1,62 @@
+---
+layout: default
+title: AI 实验室 · 教机器人走出山谷
+description: 在像素山谷中训练一个 Q-learning 智能体，改变探索率、编辑地图，观察它如何学会寻路。
+permalink: /lab/
+---
+<section class="wrap lab">
+  <header class="lab-heading">
+    <div>
+      <div class="lab-topic"><svg aria-hidden="true"><use href="#flask"/></svg>AI 实验室 <span>/</span> 强化学习</div>
+      <h1>教机器人走出山谷</h1>
+      <p>让小机器人自己找到红旗。试着在桥头种棵树，看它怎么绕过去。</p>
+    </div>
+    <label class="map-choice">
+      <svg aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>
+      <select id="valley" aria-label="切换地图"><option>双桥山谷</option><option>河心小岛</option><option>松林迷宫</option></select>
+    </label>
+  </header>
+  <div class="workbench">
+    <div class="board">
+      <canvas id="world" tabindex="0" role="application" aria-label="山谷地图，用方向键移动光标，空格种树或移除树木" aria-describedby="map-note">请启用 JavaScript 来训练机器人。</canvas>
+      <div class="board-tools">
+        <span id="map-note" role="status">点草地种树，点松树移除。</span>
+        <button id="restore-map" type="button">还原地图</button>
+      </div>
+    </div>
+    <section class="controls" aria-label="训练面板">
+      <div class="lab-row"><h2>训练面板</h2><button id="reset-ai" type="button"><svg aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>重置训练</button></div>
+      <div class="metrics">
+        <div>训练轮数<strong id="episodes">0</strong></div>
+        <div>最少步数<strong id="shortest">—</strong></div>
+        <div>成功率<strong id="success">—</strong></div>
+      </div>
+      <div class="trend">
+        <svg viewBox="0 0 300 74" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="rate-fill" x2="0" y2="1"><stop stop-color="#4789ff" stop-opacity=".33"/><stop offset="1" stop-color="#4789ff" stop-opacity=".02"/></linearGradient></defs>
+          <path stroke="var(--line)" stroke-dasharray="3 5" d="M0 5H300M0 37H300M0 69H300"/>
+          <path id="area" stroke="none" fill="url(#rate-fill)"/><path id="curve" stroke="var(--blue)" stroke-width="2.5"/>
+        </svg>
+        <span>近 20 轮成功率</span>
+      </div>
+      <label class="lab-row" for="epsilon">探索率 <output id="epsilon-value" for="epsilon">20%</output></label>
+      <input type="range" min="0" max="100" step="5" value="20" id="epsilon">
+      <div class="lab-row scale"><span>按经验走</span><span>随机探索</span></div>
+      <div class="train-buttons">
+        <button id="train" type="button"><svg aria-hidden="true"><path fill="currentColor" d="m6 4 13 8-13 8z"/></svg><span>开始训练</span></button>
+        <button id="fast" type="button">快进 100 轮</button>
+      </div>
+      <button type="button" id="replay" disabled>回放最短路线</button>
+    </section>
+  </div>
+  <div class="lab-report"><span id="phase">准备就绪</span><p id="comment" role="status">点击「开始训练」，观察机器人每轮尝试的路线。</p></div>
+  <details class="theory">
+    <summary>它是怎么学会寻路的？</summary>
+    <p>这里用的是 Q-learning。机器人给每个位置能走的方向打分。每走一步扣 1 分，最后一步到达红旗则得 50 分。它每次用下一格的最高分来修正这一步的评分，学习率为 0.5，折扣因子为 0.96。</p>
+    <p>探索率决定它有多大概率随机走一步。设为 100% 时，即使已经学会路线，训练时也会到处乱逛。把探索率调回 0%，看看成功率怎么变。</p>
+    <p>每轮最多走 160 步。图中每个点统计当时最近 20 轮的成功比例，不足 20 轮时按实际轮数计算。每训练 200 轮，机器人会按当前评分独立走一次。回放按钮展示训练中实际走过的最短成功路线。</p>
+    <p>实验在浏览器本地运行。改动地图会清空训练记录，重置训练会保留当前地形。</p>
+  </details>
+  <noscript>开启 JavaScript 后即可运行这个实验。</noscript>
+</section>
+<script type="module" src="{{ '/js/lab.js' | relative_url }}"></script>

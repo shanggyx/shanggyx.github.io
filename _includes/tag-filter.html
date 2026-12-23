@@ -10,4 +10,10 @@
       {% endif %}
     {% endfor %}
   </div>
+  <a class="lab-link" href="{{ '/lab/' | relative_url }}">
+    <canvas id="preview-map" aria-hidden="true"></canvas>
+    <strong>AI 实验室 <span aria-hidden="true">↗</span></strong>
+    教机器人走出山谷
+  </a>
+  <script type="module" src="{{ '/js/lab-preview.js' | relative_url }}"></script>
 </aside>
