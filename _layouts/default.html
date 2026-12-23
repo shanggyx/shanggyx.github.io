@@ -1,36 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 {% include head.html %}
-{% include mathjax_support.html %}
-
 <body>
+  {% include icons.html %}
   {% include nav.html %}
-
-  {% if page.toc==true %}
-  <aside class="toc">
-    {% include toc.html html=content %}
-  </aside>
-  {% endif %}
-
-  <div id="main" role="main" class="wrapper-content">
-    <div class="container">
-      {{ content }}
-    </div>
-  </div>
-
+  <main>{{ content }}</main>
+  {% include footer.html %}
   {% include analytics.html %}
 </body>
-
-{% if page.toc==true %}
-<script>
-  document.getElementById("main").classList.add("withtoc");
-</script>
-{% endif %}
-
-<div class="wrapper-footer-mobile">
-  <footer class="footer">
-    {% include footer.html %}
-  </footer>
-
-
 </html>

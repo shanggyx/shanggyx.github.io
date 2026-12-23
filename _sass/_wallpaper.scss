@@ -1,0 +1,51 @@
+.wallpaper-open, .wallpaper-heading, .wallpaper-actions, .scenes, #upload-picture, .image-link {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.wallpaper-open {
+  position:absolute;
+  bottom:20px;
+  right:3%;
+  background:rgba(10,28,52,.68);
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:9px;
+  color:white;
+  font-size:13px;
+  padding:7px 12px;
+  backdrop-filter:blur(10px);
+}
+.wallpaper-open:hover { background:#10284b; color:white; }
+.wallpaper-open svg, #upload-picture svg { font-size:17px; }
+#wallpaper {
+  width:470px;
+  max-width:92vw;
+  max-height:90dvh;
+  padding:clamp(16px,4vw,26px);
+  background:var(--paper);
+  color:var(--ink);
+  border:0;
+  border-radius:18px;
+  box-shadow:0 18px 70px #0f224044;
+  font-size:14px;
+}
+#wallpaper::backdrop { background:rgba(9,24,45,.48); backdrop-filter:blur(4px); }
+.wallpaper-heading, .wallpaper-actions { justify-content:space-between; }
+.wallpaper-heading h2 { font-size:20px; }
+.wallpaper-preview { display:block; width:100%; aspect-ratio:3.6; object-fit:cover; margin:16px 0; border-radius:10px; background:var(--tint); }
+.scenes { gap:12px; }
+.scenes button { flex:1; min-width:0; font-size:13px; color:var(--body); }
+.scenes img { display:block; width:100%; aspect-ratio:2; object-fit:cover; border-radius:7px; margin-bottom:5px; }
+.scenes button[aria-pressed=true] { color:var(--blue); font-weight:600; }
+.scenes button[aria-pressed=true] img { outline:2px solid var(--blue); outline-offset:2px; }
+#upload-picture, .image-link { border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+#upload-picture { width:100%; justify-content:center; background:var(--tint); margin:18px 0 12px; color:var(--blue); }
+#upload-picture:hover { background:var(--tag); }
+.image-link:focus-within { border-color:var(--blue); }
+.image-link input { min-width:0; flex:1; outline:none; font-size:16px; }
+.image-link input::placeholder { font-size:14px; }
+.image-link button { color:var(--blue); }
+.local-note, #wallpaper-message:not(:empty) { color:var(--muted); font-size:13px; margin-top:12px; }
+.wallpaper-actions { margin-top:20px; }
+#apply { background:var(--blue); color:var(--paper); border-radius:9px; padding:9px 18px; font-weight:600; }
+#apply:disabled { opacity:.5; cursor:not-allowed; }

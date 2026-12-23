@@ -1,50 +1,25 @@
 ---
 layout: default
 ---
-
-<article class="posts">
-  
-  <h1>{{ page.title }}</h1>
-
-  <div clsss="meta">
-    <span class="date">
-      {{ page.date | date: "%Y-%m-%d" }}
-    </span>
-
-    <ul class="tag">
-      {% for tag in page.tags %}
-      <li>
-        <a href="{{ site.url }}{{ site.baseurl }}/tags#{{ tag }}">
-          {{ tag }}
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-
-  
-
-  <div class="entry">
-    {{ content }}
-  </div>
-
+<article class="reading">
+  <a class="back" href="{{ '/' | relative_url }}">← 返回首页</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% include post-meta.html post=page %}
+  {% include post-tags.html post=page %}
+  {% if page.toc != false %}
+    {% capture outline %}{% include toc.html html=content sanitize=true h_min=2 h_max=3 %}{% endcapture %}
+    {% if outline contains '<li' %}
+    <details class="toc">
+      <summary>文章目录</summary>
+      {{ outline }}
+    </details>
+    {% endif %}
+  {% endif %}
+  <div class="entry">{{ content }}</div>
   {% include disqus.html %}
   {% include gitalk.html %}
+  <nav class="pager" aria-label="相邻文章">
+    {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}">← 上一篇</a>{% endif %}
+    {% if page.next.url %}<a href="{{ page.next.url | relative_url }}">下一篇 →</a>{% endif %}
+  </nav>
 </article>
-
-<div class="pagination">
-  {% if page.previous.url %}
-    <span class="prev" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.previous.url }}">
-        ← 上一篇
-      </a>
-    </span>
-  {% endif %}
-  {% if page.next.url %}
-    <span class="next" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.next.url }}">
-        下一篇 →
-      </a>
-    </span>
-  {% endif %}
-</div>

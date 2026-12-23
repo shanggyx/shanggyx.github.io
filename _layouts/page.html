@@ -1,12 +1,13 @@
 ---
 layout: default
 ---
-
-<article class="page">
-
-  <h1>{{ page.title }}</h1>
-
-  <div class="entry">
-    {{ content }}
-  </div>
+<article class="reading">
+  {% if page.url == '/about/' %}
+    <img class="avatar" src="{{ site.avatar | relative_url }}" alt="Shanggyx">
+  {% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  <div class="entry">{{ content }}</div>
+  {% if page.url == '/about/' %}
+    <a class="contact" href="mailto:{{ site.footer-links.email }}">给我写信 ↗</a>
+  {% endif %}
 </article>

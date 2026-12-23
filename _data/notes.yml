@@ -1,0 +1,5 @@
+"/Cross-Problem-Routing-Solver-with-Constraint-Aware-Dual-Attention/":
+  description: CaDA 如何用约束感知与双注意力机制求解 16 种车辆路径问题？
+"/lanqiao_CA_15th/":
+  cover: /images/covers/lanqiao.webp
+  description: 从一道「因数计数」出发，拆解容斥原理与枚举思路，附 C++ 实现和复杂度分析。

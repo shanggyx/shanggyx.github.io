@@ -1,0 +1,32 @@
+{% assign details = site.data.notes[post.url] %}
+{% assign cover = post.cover | default: details.cover %}
+{% assign fit = post.cover_fit | default: details.cover_fit %}
+{% unless cover %}
+  {% comment %}Kramdown turns Markdown images into img tags. Resolve relative src from the post, not the feed page.{% endcomment %}
+  {% assign images = post.content | split: '<img ' %}
+  {% for image in images offset:1 %}
+    {% assign attributes = image | split: '>' | first | replace: "'", '"' | prepend: ' ' %}
+    {% unless attributes contains ' src="' %}{% continue %}{% endunless %}
+    {% assign src = attributes | split: ' src="' | last | split: '"' | first %}
+    {% if src == blank or attributes contains 'data-no-cover' or attributes contains 'width="1"' %}{% continue %}{% endif %}
+    {% assign first = src | slice: 0 %}
+    {% if first == '/' or src contains '://' %}
+      {% assign cover = src %}
+    {% else %}
+      {% assign cover = post.url | append: src %}
+    {% endif %}
+    {% assign fit = fit | default: 'contain' %}
+    {% break %}
+  {% endfor %}
+{% endunless %}
+{% assign fallback = '/images/landscapes/sky.webp' | relative_url %}
+{% assign summary = post.description | default: details.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 110 %}
+<article class="card">
+  <img class="cover{% if fit == 'contain' %} diagram{% endif %}" src="{{ cover | default: '/images/landscapes/sky.webp' | relative_url | escape_once }}" data-fallback="{{ fallback }}" alt="" loading="lazy">
+  <div class="card-copy">
+    {% include post-meta.html post=post %}
+    <h3><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></h3>
+    <p>{{ summary | escape_once }}</p>
+    {% include post-tags.html post=post %}
+  </div>
+</article>

@@ -1,0 +1,29 @@
+<dialog id="wallpaper" aria-labelledby="wallpaper-title">
+  <div class="wallpaper-heading">
+    <h2 id="wallpaper-title">更换首页背景</h2>
+    <button class="icon-button" id="dismiss" aria-label="取消并关闭"><svg><use href="#close"/></svg></button>
+  </div>
+  <img class="wallpaper-preview" alt="背景预览" referrerpolicy="no-referrer">
+  <div class="scenes" aria-label="内置背景">
+    {% assign scenes = "sky,rail,dusk" | split: "," %}
+    {% assign names = "云端山谷,山间列车,日落小镇" | split: "," %}
+    {% for scene in scenes %}
+      <button type="button" aria-pressed="false">
+        <img src="{{ '/images/landscapes/' | append: scene | append: '.webp' | relative_url }}" loading="lazy" alt="">
+        {{ names[forloop.index0] }}
+      </button>
+    {% endfor %}
+  </div>
+  <input type="file" id="wallpaper-file" accept="image/png,image/jpeg,image/webp,image/avif" hidden>
+  <button id="upload-picture"><svg aria-hidden="true"><use href="#upload"/></svg>上传本地图片</button>
+  <div class="image-link">
+    <input id="wallpaper-url" type="url" placeholder="或粘贴 HTTPS 图片链接" aria-label="HTTPS 图片链接">
+    <button id="preview-link">预览</button>
+  </div>
+  <p id="wallpaper-message" role="status"></p>
+  <p class="local-note">仅在当前浏览器生效。本地图片不会上传到服务器。</p>
+  <div class="wallpaper-actions">
+    <button id="restore">恢复默认</button>
+    <button id="apply">应用背景</button>
+  </div>
+</dialog>

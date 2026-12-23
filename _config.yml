@@ -1,16 +1,17 @@
 name: "Shanggyx's blog"
 description: "上官云霄的个人博客"
 
-avatar: https://shanggyx.github.io/images/avatar.png
-favicon: https://shanggyx.github.io/images/favicon.ico
+avatar: /images/avatar.png
+favicon: /images/favicon.ico
+hero_image: /images/landscapes/sky.webp
 
 navigation:
   - name: 首页
     url: /
+  - name: 归档
+    url: /archive/
   - name: 关于
-    url: /about
-  - name: 分类
-    url: /tags
+    url: /about/
 
 paginate: 8
 
@@ -66,7 +67,8 @@ plugins:
 # Exclude these files from your production _site
 exclude:
   - Gemfile
+  - .jekyll-tools
   - Gemfile.lock
   - LICENSE
+  - AGENTS.md
   - README.md
-

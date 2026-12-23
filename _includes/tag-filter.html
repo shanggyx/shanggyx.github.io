@@ -1,0 +1,13 @@
+<aside class="tag-filter" aria-label="按标签筛选">
+  <h2><svg aria-hidden="true"><use href="#tag"/></svg>文章标签</h2>
+  <div class="filter-links">
+    <a href="{{ '/' | relative_url }}" data-tag="" aria-current="true">全部文章 <span>{{ site.posts | where_exp: "item", "item.draft != true" | size }}</span></a>
+    {% assign groups = site.tags | sort %}
+    {% for group in groups %}
+      {% assign visible = group[1] | where_exp: "item", "item.draft != true" %}
+      {% if visible.size > 0 %}
+        <a href="{{ '/' | relative_url }}?tag={{ group[0] | url_encode }}" data-tag="{{ group[0] | escape }}"><span class="tag-name">{{ group[0] | escape }}</span><span>{{ visible.size }}</span></a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</aside>

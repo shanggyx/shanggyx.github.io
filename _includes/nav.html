@@ -1,29 +1,16 @@
-<div class="wrapper-sidebar">
-  <header class="sidebar clearfix">
-    <div class="site-info">
-      {% if site.avatar %}
-        <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
-      {% endif %} 
-      <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-      <p class="site-description">{{ site.description }}</p>
-    </div>
-  </header>
-
-  <div class="navlist">
-    <nav>
-      {% for nav in site.navigation %}
-      {% if nav.url contains 'http://' or nav.url contains 'https://' %}
-      <a href="{{ nav.url }}">{{ nav.name }}</a>
-      {% else %}
-      <a href="{{ site.baseurl }}{{ nav.url }}">{{ nav.name }}</a>
-      {% endif %}
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}"><svg aria-hidden="true"><use href="#mountain"/></svg>Shanggyx</a>
+    <nav aria-label="主导航">
+      {% for item in site.navigation %}
+      <a href="{{ item.url | relative_url }}"{% if item.url == page.url or item.url == '/' and paginator %} aria-current="page"{% endif %}>{{ item.name }}</a>
       {% endfor %}
     </nav>
+    <div class="actions">
+      <a href="https://github.com/{{ site.footer-links.github }}" class="icon-button" aria-label="GitHub" title="GitHub"><svg><use href="#github"/></svg></a>
+      <button class="icon-button" id="theme" aria-label="深色模式" aria-pressed="false" title="切换明暗模式">
+        <svg><use href="#moon"/></svg><svg><use href="#sun"/></svg>
+      </button>
+    </div>
   </div>
-
-  <div class="wrapper-footer-desktop">
-    <footer class="footer">
-      {% include footer.html %}
-    </footer>
-  </div>
-</div>
+</header>

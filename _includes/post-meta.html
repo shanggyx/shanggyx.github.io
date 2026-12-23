@@ -1,0 +1,5 @@
+{% assign minutes = include.post.content | strip_html | strip_newlines | size | divided_by: 500.0 | ceil | at_least: 1 %}
+<div class="meta">
+  <time datetime="{{ include.post.date | date_to_xmlschema }}"><svg aria-hidden="true"><use href="#calendar"/></svg>{{ include.post.date | date: "%Y-%m-%d" }}</time>
+  <span><svg aria-hidden="true"><use href="#clock"/></svg>{{ minutes }} 分钟阅读</span>
+</div>
