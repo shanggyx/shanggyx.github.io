@@ -84,6 +84,7 @@
   function render(matches, terms) {
     // Only Jekyll supplies card markup. Query text never becomes HTML.
     results.innerHTML = matches.map(match => match.post.card).join('');
+    results.dispatchEvent(new Event('articles-rendered'));
     // Show the matching passage when the query only occurs inside the article.
     matches.forEach(({ post }, i) => {
       const card = results.children[i];

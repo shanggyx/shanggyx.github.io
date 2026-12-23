@@ -1,12 +1,10 @@
 <footer class="wrap footer">
   <span>© 2024–{{ site.time | date: "%Y" }} Shanggyx</span>
-  {% if page.url == '/' %}
   <span class="visits">
-    <span id="busuanzi_container_site_pv" style="display:none">浏览 <span id="busuanzi_value_site_pv"></span></span>
+    <span id="busuanzi_container_site_pv" style="display:none">全站浏览 <span id="busuanzi_value_site_pv"></span></span>
     <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span></span>
   </span>
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  {% endif %}
   <a href="mailto:{{ site.footer-links.email }}">Email</a>
   <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
 </footer>

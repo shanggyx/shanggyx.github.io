@@ -4,7 +4,7 @@ layout: default
 <article class="reading">
   <a class="back" href="{{ '/' | relative_url }}">← 返回首页</a>
   <h1>{{ page.title | escape }}</h1>
-  {% include post-meta.html post=page %}
+  {% include post-meta.html post=page record=true %}
   {% include post-tags.html post=page %}
   {% if page.toc != false %}
     {% capture outline %}{% include toc.html html=content sanitize=true h_min=2 h_max=3 %}{% endcapture %}

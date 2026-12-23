@@ -1,5 +1,6 @@
 <a class="archive-row" href="{{ post.url | relative_url }}">
   <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
   <span>{{ post.title | escape }}</span>
+  {% include reads.html item=post %}
   <svg aria-hidden="true"><use href="#arrow"/></svg>
 </a>
